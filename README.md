@@ -322,7 +322,7 @@ Combat Solver 是战斗预测的可选依赖。未安装时，种子先知仍提
 修复与验证记录见 [普通模式预测修复](docs/validation/non-plan-prediction-fixes-2026-10-14.md)。
 ## 当前兼容性
 
-Seed Oracle `0.1.46` 适配游戏 `v0.113.0`：`SeedOracle.json` 的 `min_game_version` 设为 `0.113.0`，RitsuLib 门槛 `0.6.11`、Random Foreseer 门槛 `0.14.0`、Combat Solver 门槛 `0.51.3`；Mod loader 按 `min_version` 使用大于等于比较，因此后续主 Mod 版本无需跟随每次发布修改依赖。public API v5 是确定路线和当前状态假设样本的最低能力，规划战斗模拟会在运行时探测 v6 方法，旧的 v5 构建会安全降级为不可用。RitsuLib 需使用含 `compat/0.113.0` 的构建，Random Foreseer 需使用 `lib/0.14.0` 变体。详细核对记录见 [依赖兼容性审计](docs/validation/dependency-compatibility-2026-09-15.md)。
+Seed Oracle `0.1.66` 的最低游戏版本仍为 `0.114.0`，并已在游戏 `v0.115.0`（commit `5b7e59a8`，程序集哈希 `241414375`）上完成内容更新后的隔离核查。Mod loader 按 `min_version` 使用大于等于比较，因此不需要为这次内容更新单独提高 `SeedOracle.json` 的最低版本。RitsuLib `0.6.19` 的 `compat/0.114.0` 分支、Random Foreseer `0.19.0` 的 v0.115.0 变体和 Combat Solver `1.1.0` 均成功加载；当前最低依赖声明 `RitsuLib 0.6.16+`、`Random Foreseer 0.17.0+` 与 Combat Solver API v5+ 保持不变。规划战斗模拟继续在运行时探测 API v6。详细核对记录见 [v0.115.0 兼容性核查](docs/validation/game-v0.115.0-compatibility-2026-12-12.md)。
 
 ## 构建
 
@@ -338,9 +338,9 @@ Seed Oracle 不引用 Combat Solver 程序集，`local.props` 无需 Combat Solv
 
 依赖：
 
-- STS2-RitsuLib `0.6.16+`（需含 `compat/0.114.0`）
-- Random Foreseer `0.17.0+`（适配游戏 0.114.0；0.17.0 起发布包是单个 `RandomForeseer.dll`，不再带 `lib/<版本>` 变体目录）
-- Combat Solver 可选，`>=0.51.3` 时启用战斗预测；规划战斗模拟需 API v6（上游 `0.51.9`、`1.0.0` 与 `1.0.3` 均已内置，`1.0.3` 的调用兼容性已验证）
+- STS2-RitsuLib `0.6.16+`（需含 `compat/0.114.0`；当前 v0.115.0 核查使用 `0.6.19`）
+- Random Foreseer `0.17.0+`（当前 v0.115.0 核查使用 `0.19.0` 变体）
+- Combat Solver 可选，`>=0.51.3` 时启用战斗预测；规划战斗模拟需 API v6，当前 v0.115.0 核查使用 `1.1.0`
 
 依赖能力审计见 [docs/capability-audit.md](docs/capability-audit.md)。
 
